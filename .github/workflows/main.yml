@@ -1,0 +1,30 @@
+name: Build MH2DisableAI ASI
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup MSVC x86
+      uses: ilammy/msvc-dev-cmd@v1
+      with:
+        arch: x86
+
+    - name: Compile dllmain.cpp menjadi MH2DisableAI.asi
+      run: |
+        cl.exe /O2 /LD /EHsc dllmain.cpp /Fe:MH2DisableAI.asi user32.lib
+
+    - name: Upload hasil compile (.asi)
+      uses: actions/upload-artifact@v4
+      with:
+        name: MH2DisableAI-ASI
+        path: MH2DisableAI.asi
+        
